@@ -1,3 +1,8 @@
+## [1.2.2] - 2026-12-03
+### Fixed
+- Do not show the `no_index`, `no_follow` and `no_archive` product and category attributes on the storefront (e.g. "No index: No" in the product "More Information" tab): they are now created with `visible_on_front => false`.
+- Add the `Setup\Patch\Data\HideAttributesOnFront` data patch to set `is_visible_on_front` to `0` on existing installations (requires `bin/magento setup:upgrade`).
+
 ## [1.2.1] - 2026-04-21
 ### Changed
 - PHP 8.5 compatibility (also keeps PHP 8.2, 8.3 and 8.4 compatibility).
@@ -5,6 +10,18 @@
 - Cast `PageConfig::getRobots()` result to string before `explode()` to avoid deprecation/fatal when the metadata value is `null`.
 - Add missing return types and cleanup PHPDoc blocks on `Model\SetMetaRobots`, `Observer\SetMetaRobotsCatalog`, `Setup\Patch\Data\*`.
 - Promote constructor-promoted properties from `private readonly` to `protected readonly` to ease extension.
+
+## [1.2.0] - 2025-10-07
+### Changed
+- Rename the composer package from `mage-os/meta-robots-tag` to `mage-os/module-meta-robots-tag`.
+
+## [1.1.0] - 2025-10-01
+### Changed
+- Refactor `Model\SetMetaRobots`: extract `updateRobotsValue()`, rename `myInArray()` to `findCaseInsensitiveMatch()` and add parameter types.
+- Use `private readonly` constructor property promotion in `Model\SetMetaRobots`, `Observer\*` and `Setup\Patch\Data\*`.
+- Declare explicit `public` visibility on the `Api\AttributesProviderInterface` constants.
+### Removed
+- Remove the `Zend_Validate_Exception` references from `Setup\Patch\Data\*`.
 
 ## [1.0.0] - 07/01/2025
 ### Added
