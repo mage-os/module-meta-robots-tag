@@ -44,7 +44,7 @@ class CategoryAttributes implements DataPatchInterface
                 'required' => false,
                 'global' => ScopedAttributeInterface::SCOPE_STORE,
                 'group' => 'Search Engine Optimization',
-                'visible_on_front' => true,
+                'visible_on_front' => false,
                 'user_defined' => false
             ]);
         }
