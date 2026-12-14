@@ -21,7 +21,20 @@ bin/magento setup:di:compile
 ```
 
 ### Usage
-Now you can find 3 new attributes in the "Search Engine Optimization" section of products, categories and CMS Page
+Open **Search Engine Optimization** on a product, category or CMS page.
+Setting a toggle to **Yes** applies the corresponding robots directive.
+Leaving it at **No** keeps the store's configured behavior.
+
+| Setting | Directive |
+| --- | --- |
+| Do Not Index Page | `NOINDEX` |
+| Do Not Follow Links | `NOFOLLOW` |
+| Do Not Archive Page | `NOARCHIVE` |
+
+In **Catalog → Products**, open **Columns** and select the settings you want to see.
+Each selected column adds a Yes/No filter under **Filters**. All three are hidden by default.
+
+Earlier versions use the shorter labels shown below.
 
 ![img.png](img.png)
 
@@ -29,8 +42,6 @@ Now you can find 3 new attributes in the "Search Engine Optimization" section of
 
 ![img_2.png](img_2.png)
 
-By enabling the flag in one of the options, the option will be forced to "no" for that entity
-
-**Warning: if the option is not flagged, it does not mean that it will be forced to "yes", but default the configuration in the design settings will be used.**
+You can change the default robots directive under **Content → Design → Configuration → Search Engine Robots**.
 
 ![img_3.png](img_3.png)

@@ -5,9 +5,9 @@ namespace MageOS\MetaRobotsTag\Api;
 interface AttributesProviderInterface
 {
     public const ATTRIBUTES = [
-        'no_index' => 'No index',
-        'no_follow' => 'No follow',
-        'no_archive' => 'No archive'
+        'no_index' => 'Do Not Index Page',
+        'no_follow' => 'Do Not Follow Links',
+        'no_archive' => 'Do Not Archive Page'
     ];
 
     public const ATTRIBUTES_VALUE = [
@@ -26,11 +26,15 @@ interface AttributesProviderInterface
     ];
 
     /**
-     * @return array
+     * Get the admin labels keyed by attribute code.
+     *
+     * @return array<string, string>
      */
     public function getAttributes(): array;
 
     /**
+     * Get the matching robots directive or the complete directive map.
+     *
      * @param bool|string $attributeCode
      * @param bool $flag
      * @return string|string[][]
