@@ -5,6 +5,8 @@
 ### Changed
 - Rename the `no_index`, `no_follow` and `no_archive` admin labels from "No index", "No follow" and "No archive" to "Do Not Index Page", "Do Not Follow Links" and "Do Not Archive Page" on products, categories and CMS pages (#6).
 - Move the category robots toggles below the meta description, in the same order as the product and CMS page controls (#6).
+### Fixed
+- Fixed CMS pages losing the blocks and forms added by their layout update XML (`layout_update_xml` and `custom_layout_update_xml`), even with all robots flags off: the robots directives are now applied after `layout_generate_blocks_after` instead of during `cms_page_render`, which built the layout before Magento added that XML. Clear the layout and full-page caches after upgrading (#8).
 
 ## [1.2.2] - 2026-12-03
 ### Fixed
