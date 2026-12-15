@@ -1,3 +1,13 @@
+## [1.3.0] - 2026-12-15
+### Added
+- The "Do Not Index Page", "Do Not Follow Links" and "Do Not Archive Page" product attributes can be added as columns to the admin product grid (Catalog → Products → Columns), each with a Yes/No filter; the columns are hidden by default (#6).
+- Add the `Setup\Patch\Data\UpdateRobotsAttributes` data patch to make the product attributes available in the grid and update the original labels on existing installations, preserving custom labels and saved values (requires `bin/magento setup:upgrade`).
+### Changed
+- Rename the `no_index`, `no_follow` and `no_archive` admin labels from "No index", "No follow" and "No archive" to "Do Not Index Page", "Do Not Follow Links" and "Do Not Archive Page" on products, categories and CMS pages (#6).
+- Move the category robots toggles below the meta description, in the same order as the product and CMS page controls (#6).
+### Fixed
+- Fixed CMS pages losing the blocks and forms added by their layout update XML (`layout_update_xml` and `custom_layout_update_xml`), even with all robots flags off: the robots directives are now applied after `layout_generate_blocks_after` instead of during `cms_page_render`, which built the layout before Magento added that XML. Clear the layout and full-page caches after upgrading (#8).
+
 ## [1.2.2] - 2026-12-03
 ### Fixed
 - Do not show the `no_index`, `no_follow` and `no_archive` product and category attributes on the storefront (e.g. "No index: No" in the product "More Information" tab): they are now created with `visible_on_front => false`.
