@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
     <fieldset name="search_engine_optimisation">
         <field name="no_index" sortOrder="100" formElement="checkbox">
             <argument name="data" xsi:type="array">
@@ -10,7 +11,7 @@
             </argument>
             <settings>
                 <dataType>boolean</dataType>
-                <label translate="true">No index</label>
+                <label translate="true">Do Not Index Page</label>
                 <dataScope>no_index</dataScope>
             </settings>
             <formElements>
@@ -34,7 +35,7 @@
             </argument>
             <settings>
                 <dataType>boolean</dataType>
-                <label translate="true">No follow</label>
+                <label translate="true">Do Not Follow Links</label>
                 <dataScope>no_follow</dataScope>
             </settings>
             <formElements>
@@ -58,7 +59,7 @@
             </argument>
             <settings>
                 <dataType>boolean</dataType>
-                <label translate="true">No archive</label>
+                <label translate="true">Do Not Archive Page</label>
                 <dataScope>no_archive</dataScope>
             </settings>
             <formElements>
